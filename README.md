@@ -63,4 +63,4 @@ rgr/
    ```
 
 ## Ссылка на репозиторий
-https://github.com
+https://github.com/avu27/rgr
