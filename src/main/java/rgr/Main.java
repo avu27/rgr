@@ -7,11 +7,16 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
-        Path filePath = Paths.get("data", "games.txt");
-        GameFileReader reader = new GameFileReader();
-        List<Game> catalog = reader.readGames(filePath);
+        List<Path> files = List.of(
+                Paths.get("data", "games_strategy.txt"),
+                Paths.get("data", "games_rpg.txt"),
+                Paths.get("data", "games_detective.txt")
+        );
 
-        System.out.println("Успешно загружено игр: " + catalog.size());
+        ParallelCatalogLoader loader = new ParallelCatalogLoader();
+        List<Game> catalog = loader.loadAllParallel(files, 3);
+
+        System.out.println("\nВсего загружено игр из всех файлов: " + catalog.size());
         GameAnalytics analytics = new GameAnalytics(catalog);
 
         System.out.println("\n1. Игры для компании из 4 человек:");
@@ -19,16 +24,14 @@ public class Main {
             System.out.println(" - " + g);
         }
 
-        System.out.println("\n2. Топ-2 игры в жанре Ролевая:");
-        for (Game g : analytics.getTopInGenre("Ролевая", 2)) {
+        System.out.println("\n2. Топ-2 игры в жанре " + Game.Genre.РОЛЕВАЯ + ":");
+        for (Game g : analytics.getTopInGenre(Game.Genre.РОЛЕВАЯ, 2)) {
             System.out.println(" - " + g);
         }
 
-
         System.out.println("\n3. Статистика по жанрам:");
-        for (Map.Entry<String, Integer> entry : analytics.getGenreStatistics().entrySet()) {
+        for (Map.Entry<Game.Genre, Integer> entry : analytics.getGenreStatistics().entrySet()) {
             System.out.println(" - " + entry.getKey() + ": " + entry.getValue() + " шт.");
         }
     }
 }
-
