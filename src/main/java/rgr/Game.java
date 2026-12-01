@@ -1,13 +1,26 @@
 package rgr;
 
 public class Game {
+
+    public enum Genre {
+        СТРАТЕГИЯ, РОЛЕВАЯ, ДЕТЕКТИВНАЯ
+    }
+
     private final String name;
-    private final String genre;
+    private final Genre genre;
     private final int minPlayers;
     private final int maxPlayers;
     private final double rating;
 
-    public Game(String name, String genre, int minPlayers, int maxPlayers, double rating) {
+    public Game(String name, Genre genre, int minPlayers, int maxPlayers, double rating) {
+        if (genre == null) {
+            throw new IllegalArgumentException("Жанр не может быть null");
+        }
+        if (minPlayers <= 0 || maxPlayers < minPlayers) {
+            throw new IllegalArgumentException(
+                    "Некорректный диапазон игроков: " + minPlayers + "-" + maxPlayers);
+        }
+
         this.name = name;
         this.genre = genre;
         this.minPlayers = minPlayers;
@@ -19,7 +32,7 @@ public class Game {
         return name;
     }
 
-    public String getGenre() {
+    public Genre getGenre() {
         return genre;
     }
 
@@ -41,4 +54,3 @@ public class Game {
                 name, genre, minPlayers, maxPlayers, rating);
     }
 }
-
