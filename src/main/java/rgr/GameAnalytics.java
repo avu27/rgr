@@ -22,10 +22,10 @@ public class GameAnalytics {
         return result;
     }
 
-    public List<Game> getTopInGenre(String genre, int limit) {
+    public List<Game> getTopInGenre(Game.Genre genre, int limit) {
         List<Game> filtered = new ArrayList<>();
         for (Game game : games) {
-            if (game.getGenre().equalsIgnoreCase(genre)) {
+            if (game.getGenre() == genre) {
                 filtered.add(game);
             }
         }
@@ -33,13 +33,12 @@ public class GameAnalytics {
         return filtered.subList(0, Math.min(limit, filtered.size()));
     }
 
-    public Map<String, Integer> getGenreStatistics() {
-        Map<String, Integer> stats = new HashMap<>();
+    public Map<Game.Genre, Integer> getGenreStatistics() {
+        Map<Game.Genre, Integer> stats = new HashMap<>();
         for (Game game : games) {
-            String genre = game.getGenre();
+            Game.Genre genre = game.getGenre();
             stats.put(genre, stats.getOrDefault(genre, 0) + 1);
         }
         return stats;
     }
 }
-
